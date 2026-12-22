@@ -1,0 +1,661 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <link rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="{% static 'images/logo.png' %}?v=4">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Create Account | PlaceMate AI Placement Coach</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'Style.css' %}">
+</head>
+
+<body>
+
+<header class="nav">
+
+    <a class="brand" href="/">
+        PlaceMate<span>AI</span>
+    </a>
+
+    <nav>
+
+        <button
+            class="icon-btn"
+            id="themeBtn"
+            type="button"
+            aria-label="Toggle dark mode">
+            ◐
+        </button>
+
+        <a href="/" class="link">
+            Sign in
+        </a>
+
+        <a href="#" class="pill">
+            Explore Placement Prep
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="stage">
+
+    <!-- =====================================================
+         LEFT DECORATION
+    ====================================================== -->
+
+    <aside class="deco deco-left">
+
+        <div class="bubble">
+
+            <small>Start your journey</small>
+
+            <p>
+                Create your PlaceMate AI account and organize your
+                placement preparation in one place.
+            </p>
+
+        </div>
+
+
+        <div class="bubble">
+
+            <small>What you can do</small>
+
+            <p>
+                Practice interviews, improve your skills and prepare
+                for your dream job.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         REGISTER CARD
+    ====================================================== -->
+
+    <section class="card" aria-labelledby="title">
+
+        <h1 id="title">
+            Create Student Account
+        </h1>
+
+
+        <!-- Django Error -->
+
+        {% if error %}
+
+            <p class="err">
+                {{ error }}
+            </p>
+
+        {% endif %}
+
+
+        <!-- Django Success -->
+
+        {% if success %}
+
+            <p style="color: green;">
+                {{ success }}
+            </p>
+
+        {% endif %}
+
+
+        <p class="sub">
+            Create your free PlaceMate AI account.
+        </p>
+
+
+        <!-- =================================================
+             REGISTER TABS
+        ================================================== -->
+
+        <div
+            class="tabs"
+            role="tablist"
+            data-mode="email">
+
+            <span class="tab-ink"></span>
+
+
+            <button
+                type="button"
+                role="tab"
+                class="tab active"
+                data-mode="email"
+                aria-selected="true">
+
+                Email
+
+            </button>
+
+
+            <button
+                type="button"
+                role="tab"
+                class="tab"
+                data-mode="mobile"
+                aria-selected="false">
+
+                Mobile OTP
+
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             EMAIL REGISTER FORM
+        ================================================== -->
+
+        <form
+            id="emailForm"
+            class="panel"
+            method="POST"
+            novalidate>
+
+            {% csrf_token %}
+
+
+            <!-- REGISTER TYPE -->
+
+            <input
+                type="hidden"
+                name="register_type"
+                value="email">
+
+
+            <!-- =================================================
+                 EMAIL
+            ================================================== -->
+
+            <label class="field">
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="College or personal email"
+                    autocomplete="email"
+                    required>
+
+            </label>
+
+
+            <p
+                class="err"
+                id="emailErr">
+            </p>
+
+
+            <!-- =================================================
+                 SEND EMAIL OTP
+            ================================================== -->
+
+            <button
+                class="primary"
+                type="button"
+                id="emailOtpBtn">
+
+                Send OTP
+
+            </button>
+
+
+            <!-- =================================================
+                 EMAIL OTP AREA
+            ================================================== -->
+
+            <div
+                id="emailOtpWrap"
+                class="hidden">
+
+                <p class="hint">
+
+                    Enter the 6-digit code sent to
+
+                    <b id="emailSentTo"></b>
+
+                </p>
+
+
+                <!-- OTP BOXES -->
+
+                <div
+                    class="otp"
+                    id="emailOtp">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric"
+                        autocomplete="one-time-code">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric">
+
+                </div>
+
+
+                <!-- EMAIL OTP ERROR -->
+
+                <p
+                    class="err"
+                    id="emailOtpErr">
+                </p>
+
+
+                <!-- =================================================
+                     EMAIL VERIFICATION STATUS
+                ================================================== -->
+
+                <input
+                    type="hidden"
+                    name="email_verified"
+                    id="email_verified"
+                    value="false">
+
+
+                <!-- =================================================
+                     RESEND EMAIL OTP
+                ================================================== -->
+
+                <button
+                    type="button"
+                    class="resend"
+                    id="emailResend"
+                    disabled>
+
+                    Resend code in 30s
+
+                </button>
+
+
+                <!-- =================================================
+                     VERIFY EMAIL OTP
+                ================================================== -->
+
+                <button
+                    class="primary"
+                    type="button"
+                    id="verifyEmailOtpBtn">
+
+                    Verify Email
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 PASSWORD
+            ================================================== -->
+
+            <label class="field">
+
+                <input
+                    type="password"
+                    id="pass"
+                    name="password"
+                    placeholder="Create password"
+                    autocomplete="new-password"
+                    required>
+
+
+                <button
+                    type="button"
+                    class="toggle"
+                    id="togglePass">
+
+                    Show
+
+                </button>
+
+            </label>
+
+
+            <p
+                class="err"
+                id="passErr">
+            </p>
+
+
+            <!-- =================================================
+                 PASSWORD STRENGTH
+            ================================================== -->
+
+            <div
+                class="meter"
+                id="meter">
+
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+
+            </div>
+
+
+            <!-- =================================================
+                 CREATE ACCOUNT
+            ================================================== -->
+
+            <button
+                class="primary"
+                type="submit"
+                id="createEmailAccountBtn"
+                disabled>
+
+                Create Account
+
+            </button>
+
+        </form>
+
+
+        <!-- =====================================================
+             MOBILE OTP REGISTER FORM
+        ====================================================== -->
+
+        <form
+            id="mobileForm"
+            class="panel hidden"
+            method="POST"
+            novalidate>
+
+            {% csrf_token %}
+
+
+            <!-- REGISTER TYPE -->
+
+            <input
+                type="hidden"
+                name="register_type"
+                value="mobile">
+
+
+            <!-- FIREBASE ID TOKEN -->
+
+            <input
+                type="hidden"
+                name="firebase_id_token"
+                id="firebase_id_token"
+                value="">
+
+
+            <!-- =================================================
+                 MOBILE NUMBER
+            ================================================== -->
+
+            <label class="field">
+
+                <span class="cc">
+                    +91
+                </span>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="10-digit mobile number"
+                    maxlength="10"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    value="{{ phone|default:'' }}"
+                    required>
+
+            </label>
+
+
+            <p
+                class="err"
+                id="phoneErr">
+            </p>
+
+
+            <!-- =================================================
+                 MOBILE OTP AREA
+            ================================================== -->
+
+            <div
+                id="otpWrap"
+                class="hidden">
+
+                <p class="hint">
+
+                    Enter the 6-digit code sent to
+
+                    <b id="sentTo"></b>
+
+                </p>
+
+
+                <div
+                    class="otp"
+                    id="otp">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric"
+                        autocomplete="one-time-code">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        inputmode="numeric">
+
+                </div>
+
+
+                <p
+                    class="err"
+                    id="otpErr">
+                </p>
+
+
+                <!-- RESEND -->
+
+                <button
+                    type="button"
+                    class="resend"
+                    id="resend"
+                    disabled>
+
+                    Resend code in 30s
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 FIREBASE reCAPTCHA
+            ================================================== -->
+
+            <div
+                id="recaptcha-container">
+            </div>
+
+
+            <!-- =================================================
+                 MOBILE BUTTON
+            ================================================== -->
+
+            <button
+                class="primary"
+                type="button"
+                id="mobileBtn">
+
+                Send OTP
+
+            </button>
+
+        </form>
+
+
+        <!-- =====================================================
+             BOTTOM
+        ====================================================== -->
+
+        <p class="foot">
+
+            Already have an account?
+
+            <a href="/">
+                <b>Sign in</b>
+            </a>
+
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         RIGHT STUDENT IMAGE
+    ====================================================== -->
+
+    <aside class="register-illustration">
+
+        <img
+            src="{% static 'images/student.png' %}"
+            alt="Student studying">
+
+    </aside>
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================== -->
+
+<p class="copy">
+
+    © 2026 PlaceMate AI ·
+
+    <a href="#">
+        Privacy Policy
+    </a>
+
+</p>
+
+
+<!-- =========================================================
+     TOAST
+========================================================== -->
+
+<div
+    class="toast"
+    id="toast"
+    role="status">
+</div>
+
+
+<!-- =========================================================
+     FIREBASE
+========================================================== -->
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+
+<script>
+
+    var config = {
+
+        apiKey:
+            "AIzaSyDUqBnXWMMV68NlIhp1sn2EKXB2EYPK5nI",
+
+        authDomain:
+            "ai-placement-coach-510607.firebaseapp.com"
+
+    };
+
+
+    if (!firebase.apps.length) {
+
+        firebase.initializeApp(config);
+
+    }
+
+
+    console.log(
+        "Firebase initialized successfully."
+    );
+
+</script>
+
+
+<!-- =========================================================
+     MAIN JAVASCRIPT
+========================================================== -->
+
+<script src="{% static 'Script.JS' %}"></script>
+
+
+</body>
+</html>
