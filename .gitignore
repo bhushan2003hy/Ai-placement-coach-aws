@@ -7,3 +7,8 @@ db.sqlite3
 .env
 __pycache__/
 *.pyc
+
+/resumes/Bhushan_Hyalij_Resume.pdf
+/resumes/Bhushan_Hyalij_Resume_M3jmJ2b.pdf
+/static/bhushan.txt
+

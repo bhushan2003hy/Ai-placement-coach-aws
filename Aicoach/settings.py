@@ -31,27 +31,26 @@ TWILIO_ACCOUNT_SID = os.getenv("TWILIO_ACCOUNT_SID")
 TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN")
 TWILIO_VERIFY_SERVICE_SID = os.getenv("TWILIO_VERIFY_SERVICE_SID")
 
-FIREBASE_API_KEY = "AIzaSyDUqBnXWMMV68NlIhp1sn2EKXB2EYPK5nI"
+FIREBASE_API_KEY = os.getenv("FIREBASE_API_KEY")
 
 
 # ==================================================
 # SECURITY
 # ==================================================
 
-SECRET_KEY = 'django-insecure-u=l!a3*^wm(h9uja_lr1zq_hl)rpgzvcszv*d+n#$02!d+f4t2'
-
+SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = True
-# host add for hosting
-ALLOWED_HOSTS = [
-    "ai-coach-production-7d85.up.railway.app",
-    "localhost",
-    "127.0.0.1",
-]
+# HOST AND CSRF SETTINGS
 
-CSRF_TRUSTED_ORIGINS = [
-    "https://ai-coach-production-7d85.up.railway.app",
-]
+ALLOWED_HOSTS = os.getenv(
+    "DJANGO_ALLOWED_HOSTS",
+    "localhost,127.0.0.1"
+).split(",")
 
+CSRF_TRUSTED_ORIGINS = os.getenv(
+    "CSRF_TRUSTED_ORIGINS",
+    ""
+).split(",") if os.getenv("CSRF_TRUSTED_ORIGINS") else []
 
 
 # ==================================================
@@ -202,7 +201,8 @@ BREVO_API_KEY = os.getenv("BREVO_API_KEY")
 
 
 
-DEFAULT_FROM_EMAIL = "bhushanhyalij40@gmail.com"
+
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL")
 
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
 
