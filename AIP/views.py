@@ -65,7 +65,25 @@ def index(request):
             # CHECK REGISTERED MOBILE
             # ---------------------------------------------
 
-            user = User.objects.filter(username=phone).first()
+           # Find profile using verified mobile number
+            student_profile = (
+                StudentProfile.objects
+                .select_related("student")
+                .filter(mobile=phone)
+                .first()
+            )
+
+            user = None
+
+            if student_profile:
+                # Find Django User using the profile's student email
+                user = User.objects.filter(
+                    email__iexact=student_profile.student.email
+                ).first()
+
+            # Backward compatibility for old mobile accounts
+            if user is None:
+                user = User.objects.filter(username=phone).first()
 
             if user is None:
 
@@ -365,13 +383,10 @@ def github_login(request):
     request.session["github_oauth_state"] = state
 
     params = {
-        "client_id": client_id,
-        "redirect_uri": (
-            "https://ai-coach-production-7d85.up.railway.app/"
-            "github-callback/"
-        ),
-        "scope": "read:user user:email",
-        "state": state,
+    "client_id": client_id,
+    "redirect_uri": settings.GITHUB_REDIRECT_URI,
+    "scope": "read:user user:email",
+    "state": state,
     }
 
     authorization_url = (
@@ -406,10 +421,7 @@ def github_callback(request):
                 "client_id": settings.GITHUB_CLIENT_ID,
                 "client_secret": settings.GITHUB_CLIENT_SECRET,
                 "code": code,
-                "redirect_uri": (
-                    "https://ai-coach-production-7d85.up.railway.app/"
-                    "github-callback/"
-                ),
+                "redirect_uri": settings.GITHUB_REDIRECT_URI,
             },
             headers={"Accept": "application/json"},
             timeout=15,
@@ -566,7 +578,14 @@ def check_mobile_registered(request):
     # CHECK DATABASE
     # ---------------------------------------------
 
-    registered = User.objects.filter(username=phone).exists()
+    # ---------------------------------------------
+# CHECK DATABASE
+# ---------------------------------------------
+
+    registered = (
+    StudentProfile.objects.filter(mobile=phone).exists()
+    or User.objects.filter(username=phone).exists()
+)
 
     return JsonResponse({"registered": registered})
 
@@ -608,12 +627,13 @@ def profile(request):
 # =========================================================
 
 
+
 @login_required(login_url="/")
 def dashboard(request):
     user = request.user
     email = (user.email or "").strip().lower()
 
-    # Email login / Google login
+    # Find student using email
     student = Student.objects.filter(email__iexact=email).first() if email else None
 
     profile = None
@@ -621,28 +641,24 @@ def dashboard(request):
     if student:
         profile = StudentProfile.objects.filter(student=student).first()
 
-    # Mobile login: Django username mobile number hai
+    # Backward compatibility for mobile accounts
     if profile is None and user.username.isdigit():
         profile = (
-            StudentProfile.objects.filter(mobile=user.username)
+            StudentProfile.objects
+            .filter(mobile=user.username)
             .select_related("student")
             .first()
         )
 
-        if profile:
-            student = profile.student
-
     if request.method == "POST":
+
         if profile is None:
             return render(
                 request,
                 "dashboard.html",
                 {
                     "profile": None,
-                    "profile_error": (
-                        "Profile record nahi mila. Pehle registration "
-                        "ke dauran profile complete karo."
-                    ),
+                    "profile_error": "Profile record nahi mila. Pehle registration ke dauran profile complete karo.",
                 },
             )
 
@@ -660,7 +676,10 @@ def dashboard(request):
             "linkedin",
         ]
 
-        data = {field: request.POST.get(field, "").strip() for field in fields}
+        data = {
+            field: request.POST.get(field, "").strip()
+            for field in fields
+        }
 
         required_fields = [
             "full_name",
@@ -684,11 +703,34 @@ def dashboard(request):
                 },
             )
 
-        # Existing profile ko hi update karo
+        # Check duplicate mobile number
+        mobile_exists = (
+            StudentProfile.objects
+            .filter(mobile=data["mobile"])
+            .exclude(id=profile.id)
+            .exists()
+        )
+
+        if mobile_exists:
+            return render(
+                request,
+                "dashboard.html",
+                {
+                    "profile": profile,
+                     "mobile_error": (
+                                    "This mobile number is already registered. "
+                                    "Please enter a different mobile number."
+                                ),
+
+                },
+            )
+
+        # Update existing profile
         for field, value in data.items():
             setattr(profile, field, value)
 
         resume = request.FILES.get("resume")
+
         if resume:
             profile.resume = resume
 
@@ -696,6 +738,7 @@ def dashboard(request):
 
         return redirect("dashboard")
 
+    # IMPORTANT: GET request response
     return render(
         request,
         "dashboard.html",

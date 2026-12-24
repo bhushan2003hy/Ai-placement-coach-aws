@@ -4,24 +4,15 @@
 <html lang="en">
 
 <head>
-<link rel="icon"
-      type="image/png"
-      sizes="512x512"
-      href="{% static 'images/logo.png' %}?v=4">
+    <link rel="icon" type="image/png" sizes="512x512" href="{% static 'images/logo.png' %}?v=4">
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dashboard | PlaceMate AI</title>
 
-    <link
-        rel="stylesheet"
-        href="{% static 'dashboard.css' %}"
-    >
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}">
 
 </head>
 
@@ -39,202 +30,210 @@
 
             <!-- Profile Button -->
             <button class="profile-btn" id="profileBtn">
-    <span class="profile-avatar-text">
-        {{ profile.full_name|default:request.user.username|slice:":1"|upper }}
-    </span>
-    <span class="profile-avatar-name">
-        {{ profile.full_name|default:request.user.username }}
-    </span>
-</button>
+                <span class="profile-avatar-text">
+                    {{ profile.full_name|default:request.user.username|slice:":1"|upper }}
+                </span>
+                <span class="profile-avatar-name">
+                    {{ profile.full_name|default:request.user.username }}
+                </span>
+            </button>
 
         </div>
 
     </header>
 
 
-    
 
 
-<!-- ================= PROFILE PANEL ================= -->
 
-<div class="profile-panel" id="profilePanel">
+    <!-- ================= PROFILE PANEL ================= -->
 
-    <!-- VIEW MODE -->
-    <div id="profileView">
+    <div class="profile-panel" id="profilePanel">
 
-        <div class="profile-header">
-            <div class="large-avatar">
-                {{ profile.full_name|default:request.user.username|slice:":1"|upper }}
+        <!-- VIEW MODE -->
+        <div id="profileView">
+
+            <div class="profile-header">
+                <div class="large-avatar">
+                    {{ profile.full_name|default:request.user.username|slice:":1"|upper }}
+                </div>
+
+                <div>
+                    <h3 id="profileName">
+                        {{ profile.full_name|default:request.user.username }}
+                    </h3>
+
+                    <p id="profileEmail">
+                        {{ request.user.email|default:"Email not added" }}
+                    </p>
+                </div>
             </div>
 
-            <div>
-                <h3 id="profileName">
-                    {{ profile.full_name|default:request.user.username }}
-                </h3>
+            <div class="profile-divider"></div>
 
-                <p id="profileEmail">
-                    {{ request.user.email|default:"Email not added" }}
-                </p>
-            </div>
-        </div>
+            <div class="account-info">
 
-        <div class="profile-divider"></div>
+                <div class="info-item">
+                    <span class="info-label">📱 Mobile</span>
+                    <span id="profileMobile">{{ profile.mobile|default:"Not added" }}</span>
+                </div>
 
-        <div class="account-info">
+                <div class="info-item">
+                    <span class="info-label">🎓 College</span>
+                    <span id="profileCollege">{{ profile.college|default:"Not added" }}</span>
+                </div>
 
-            <div class="info-item">
-                <span class="info-label">📱 Mobile</span>
-                <span id="profileMobile">{{ profile.mobile|default:"Not added" }}</span>
-            </div>
+                <div class="info-item">
+                    <span class="info-label">💻 Branch</span>
+                    <span id="profileBranch">{{ profile.branch|default:"Not added" }}</span>
+                </div>
 
-            <div class="info-item">
-                <span class="info-label">🎓 College</span>
-                <span id="profileCollege">{{ profile.college|default:"Not added" }}</span>
-            </div>
+                <div class="info-item">
+                    <span class="info-label">📚 Degree</span>
+                    <span id="profileDegree">{{ profile.degree|default:"Not added" }}</span>
+                </div>
 
-            <div class="info-item">
-                <span class="info-label">💻 Branch</span>
-                <span id="profileBranch">{{ profile.branch|default:"Not added" }}</span>
-            </div>
+                <div class="info-item">
+                    <span class="info-label">📊 CGPA</span>
+                    <span id="profileCgpa">{{ profile.cgpa|default:"Not added" }}</span>
+                </div>
 
-            <div class="info-item">
-                <span class="info-label">📚 Degree</span>
-                <span id="profileDegree">{{ profile.degree|default:"Not added" }}</span>
-            </div>
+                <div class="info-item">
+                    <span class="info-label">🎯 Graduation</span>
+                    <span id="profileGraduation">{{ profile.graduation_year|default:"Not added" }}</span>
+                </div>
 
-            <div class="info-item">
-                <span class="info-label">📊 CGPA</span>
-                <span id="profileCgpa">{{ profile.cgpa|default:"Not added" }}</span>
-            </div>
+                {% comment %} Manuali Add karra GitHub {% endcomment %}
 
-            <div class="info-item">
-                <span class="info-label">🎯 Graduation</span>
-                <span id="profileGraduation">{{ profile.graduation_year|default:"Not added" }}</span>
-            </div>
-
-            {% comment %} Manuali Add karra GitHub {% endcomment %}
-            
-            {% if profile.github %}
-            <div class="info-item">
+                {% if profile.github %}
+                <div class="info-item">
                     <span class="info-label">🐈‍⬛ GitHub URL</span>
-                         <a href="{{ profile.github }}" target="_blank">
-                         {{ profile.github }}
-                               </a>
+                    <a href="{{ profile.github }}" target="_blank">
+                        {{ profile.github }}
+                    </a>
+                </div>
+                {% endif %}
+
+
+                {% if profile.linkedin %}
+                <div class="info-item">
+                    <span class="info-label">🔵 LinkedIn URL</span>
+                    <a href="{{ profile.linkedin }}" target="_blank">
+                        {{ profile.linkedin }}
+                    </a>
+                </div>
+                {% endif %}
+
+
+
+                {% if profile.resume %}
+                <div class="info-item">
+                    <span class="info-label">📄 Resume</span>
+                    <a href="{{ profile.resume.url }}" target="_blank">
+                        View Resume
+                    </a>
+                </div>
+                {% endif %}
+
+
+
             </div>
-            {% endif %}
 
-            
-{% if profile.linkedin %}
-<div class="info-item">
-    <span class="info-label">🔵 LinkedIn URL</span>
-    <a href="{{ profile.linkedin }}" target="_blank">
-        {{ profile.linkedin }}
-    </a>
-</div>
-{% endif %}
+            <div class="profile-actions">
 
+                <button class="profile-action-btn" id="editProfileBtn" type="button">
+                    ⚙️ Profile Settings
+                </button>
 
+                <button class="logout-btn" id="logoutBtn" type="button">
+                    🚪 Logout
+                </button>
 
-{% if profile.resume %}
-<div class="info-item">
-    <span class="info-label">📄 Resume</span>
-    <a href="{{ profile.resume.url }}" target="_blank">
-        View Resume
-    </a>
-</div>
-{% endif %}
-
-
+            </div>
 
         </div>
 
-        <div class="profile-actions">
 
-            <button
-                class="profile-action-btn"
-                id="editProfileBtn"
-                type="button">
-                ⚙️ Profile Settings
-            </button>
+        <!-- EDIT MODE -->
+        <div id="profileEdit" hidden>
 
-            <button
-                class="logout-btn"
-                id="logoutBtn"
-                type="button">
-                🚪 Logout
-            </button>
+            <h3 class="edit-title">Edit Profile</h3>
 
-        </div>
-
-    </div>
-
-
-    <!-- EDIT MODE -->
-    <div id="profileEdit" hidden>
-
-        <h3 class="edit-title">Edit Profile</h3>
-
-        {% if profile_error %}
+            {% if profile_error %}
             <p class="profile-error">{{ profile_error }}</p>
-        {% endif %}
-
-        <form method="post" enctype="multipart/form-data" id="profileEditForm">
-            {% csrf_token %}
-
-            <label for="editFullName">Full Name *</label>
-            <input id="editFullName" name="full_name" value="{{ profile.full_name|default:'' }}" required>
-
-            <label for="editMobile">Mobile *</label>
-            <input id="editMobile" name="mobile" value="{{ profile.mobile|default:'' }}" maxlength="15" required>
-
-            <label for="editCollege">College *</label>
-            <input id="editCollege" name="college" value="{{ profile.college|default:'' }}" required>
-
-            <label for="editDegree">Degree *</label>
-            <input id="editDegree" name="degree" value="{{ profile.degree|default:'' }}" required>
-
-            <label for="editBranch">Branch *</label>
-            <input id="editBranch" name="branch" value="{{ profile.branch|default:'' }}" required>
-
-            <label for="editCurrentYear">Current Year *</label>
-            <input id="editCurrentYear" name="current_year" value="{{ profile.current_year|default:'' }}" required>
-
-            <label for="editGraduationYear">Graduation Year *</label>
-            <input id="editGraduationYear" name="graduation_year" value="{{ profile.graduation_year|default:'' }}" required>
-
-            <label for="editCgpa">CGPA *</label>
-            <input id="editCgpa" name="cgpa" value="{{ profile.cgpa|default:'' }}" required>
-
-            <label for="editSkills">Skills *</label>
-            <textarea id="editSkills" name="skills" rows="3" required>{{ profile.skills|default:'' }}</textarea>
-
-            <label for="editGithub">GitHub URL</label>
-            <input id="editGithub" type="url" name="github" value="{{ profile.github|default:'' }}">
-
-            <label for="editLinkedin">LinkedIn URL</label>
-            <input id="editLinkedin" type="url" name="linkedin" value="{{ profile.linkedin|default:'' }}">
-
-            <label for="editResume">Resume (optional)</label>
-            <input id="editResume" type="file" name="resume" accept=".pdf,.doc,.docx">
-
-            {% if profile.resume %}
-                <p class="resume-current">Current resume is uploaded. Upload a new file to replace it.</p>
             {% endif %}
 
-            <div class="edit-actions">
-                <button class="profile-action-btn" type="submit">
-                    Save Changes
-                </button>
+            <form method="post" enctype="multipart/form-data" id="profileEditForm">
+                {% csrf_token %}
 
-                <button class="logout-btn" id="cancelEditBtn" type="button">
-                    Cancel
-                </button>
-            </div>
-        </form>
+                <label for="editFullName">Full Name *</label>
+                <input id="editFullName" name="full_name" value="{{ profile.full_name|default:'' }}" required>
+
+
+                <label for="editMobile">Mobile *</label>
+                <input
+                    id="editMobile"
+                    name="mobile"
+                    value="{{ profile.mobile|default:'' }}"
+                    maxlength="15"
+                    required
+                    class="{% if mobile_error %}input-error{% endif %}"
+                >
+
+                {% if mobile_error %}
+                    <p class="mobile-error-message">
+                        {{ mobile_error }}
+                    </p>
+                {% endif %}
+                <label for="editCollege">College *</label>
+                <input id="editCollege" name="college" value="{{ profile.college|default:'' }}" required>
+
+                <label for="editDegree">Degree *</label>
+                <input id="editDegree" name="degree" value="{{ profile.degree|default:'' }}" required>
+
+                <label for="editBranch">Branch *</label>
+                <input id="editBranch" name="branch" value="{{ profile.branch|default:'' }}" required>
+
+                <label for="editCurrentYear">Current Year *</label>
+                <input id="editCurrentYear" name="current_year" value="{{ profile.current_year|default:'' }}" required>
+
+                <label for="editGraduationYear">Graduation Year *</label>
+                <input id="editGraduationYear" name="graduation_year" value="{{ profile.graduation_year|default:'' }}"
+                    required>
+
+                <label for="editCgpa">CGPA *</label>
+                <input id="editCgpa" name="cgpa" value="{{ profile.cgpa|default:'' }}" required>
+
+                <label for="editSkills">Skills *</label>
+                <textarea id="editSkills" name="skills" rows="3" required>{{ profile.skills|default:'' }}</textarea>
+
+                <label for="editGithub">GitHub URL</label>
+                <input id="editGithub" type="url" name="github" value="{{ profile.github|default:'' }}">
+
+                <label for="editLinkedin">LinkedIn URL</label>
+                <input id="editLinkedin" type="url" name="linkedin" value="{{ profile.linkedin|default:'' }}">
+
+                <label for="editResume">Resume (optional)</label>
+                <input id="editResume" type="file" name="resume" accept=".pdf,.doc,.docx">
+
+                {% if profile.resume %}
+                <p class="resume-current">Current resume is uploaded. Upload a new file to replace it.</p>
+                {% endif %}
+
+                <div class="edit-actions">
+                    <button class="profile-action-btn" type="submit">
+                        Save Changes
+                    </button>
+
+                    <button class="logout-btn" id="cancelEditBtn" type="button">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+
+        </div>
 
     </div>
-
-</div>
 
     </div>
 
@@ -367,4 +366,3 @@
 </body>
 
 </html>
-

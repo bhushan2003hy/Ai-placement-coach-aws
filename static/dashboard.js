@@ -7,6 +7,20 @@ document.addEventListener("DOMContentLoaded", function () {
     const editProfileBtn = document.getElementById("editProfileBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
     const logoutBtn = document.getElementById("logoutBtn");
+    // Clear old mobile error when user changes the number
+    const editMobile = document.getElementById("editMobile");
+
+    if (editMobile) {
+        editMobile.addEventListener("input", function () {
+            editMobile.classList.remove("input-error");
+
+            const mobileError = document.querySelector(".mobile-error-message");
+
+            if (mobileError) {
+                mobileError.remove();
+            }
+        });
+    }
 
     function showProfileDetails() {
         profileView.hidden = false;
@@ -27,11 +41,27 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Open edit form
-    if (editProfileBtn) {
-        editProfileBtn.addEventListener("click", function () {
-            showProfileForm();
+   if (editProfileBtn) {
+    editProfileBtn.addEventListener("click", function () {
+        const mobileError = document.querySelector(".mobile-error-message");
+        const profileError = document.querySelector(".profile-error");
+        const editMobile = document.getElementById("editMobile");
+
+        if (mobileError) {
+            mobileError.remove();
+        }
+
+        if (profileError) {
+            profileError.remove();
+        }
+
+        if (editMobile) {
+            editMobile.classList.remove("input-error");
+        }
+
+        showProfileForm();
         });
-    }
+        }
 
     // Cancel editing
     if (cancelEditBtn) {
@@ -41,7 +71,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Keep edit form open if server returns a validation error
-    if (document.querySelector(".profile-error")) {
+    // Keep edit form open only when a server validation error exists
+    const hasProfileError = document.querySelector(".profile-error");
+    const hasMobileError = document.querySelector(".mobile-error-message");
+
+    if (hasProfileError || hasMobileError) {
         showProfileForm();
         profilePanel.classList.add("show");
     }
